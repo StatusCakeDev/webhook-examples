@@ -1,4 +1,4 @@
-# webhook-examples
+# webhook-examples [![test](https://github.com/StatusCakeDev/webhook-examples/actions/workflows/test.yaml/badge.svg?event=push)](https://github.com/StatusCakeDev/webhook-examples/actions/workflows/test.yaml)
 
 Test vectors and verifier examples for StatusCake's asymmetric webhook
 signatures, which implement the `v2a` scheme of the [Standard Webhooks
