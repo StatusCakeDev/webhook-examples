@@ -13,7 +13,7 @@ jobs:
   vectors:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - uses: actions/setup-go@v5
       with:
         go-version-file: go.mod
@@ -27,7 +27,7 @@ jobs:
         - stable
         - oldstable
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - uses: actions/setup-go@v5
       with:
         go-version: "1.22"
@@ -43,7 +43,7 @@ jobs:
         - "3.13"
         - "3.12"
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - uses: actions/setup-python@v5
       with:
         python-version: ${{ matrix.python-version }}
@@ -58,7 +58,7 @@ jobs:
         - "8.1"
         - "8.3"
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - uses: shivammathur/setup-php@v2
       with:
         php-version: ${{ matrix.php-version }}
