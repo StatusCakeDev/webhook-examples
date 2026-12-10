@@ -1,0 +1,463 @@
+{
+  "version": 1,
+  "scheme": "v2a",
+  "warning": "These keys are published test keys. Their private seeds are public. Never trust them in production.",
+  "tolerance_seconds": 300,
+  "keys": [
+    {
+      "name": "spec",
+      "seed_base64": "4uKPjji/dhB8w6GW3YYDnIMYvXcdHrvH6lidTr4Z+EY=",
+      "public_key": "whpk_uWKK13PfwqyOgrqT0OrWKcS2uVD7e89+oUKnkoPjx7w="
+    },
+    {
+      "name": "a",
+      "seed_base64": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+      "public_key": "whpk_A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg="
+    },
+    {
+      "name": "b",
+      "seed_base64": "ICEiIyQlJicoKSorLC0uLzAxMjM0NTY3ODk6Ozw9Pj8=",
+      "public_key": "whpk_Kay64UG8yvCyLhqU000LxzYeUm0L/hLIl5S8kyKWbdc="
+    },
+    {
+      "name": "c",
+      "seed_base64": "QEFCQ0RFRkdISUpLTE1OT1BRUlNUVVZXWFlaW1xdXl8=",
+      "public_key": "whpk_JUO5L/EJVRFHatyDadtt3JM2ZaEZeN2hQE7hBmypVZ0="
+    }
+  ],
+  "cases": [
+    {
+      "name": "spec-vector",
+      "description": "The Standard Webhooks specification's own v2a example. If this fails, your implementation does not match the specification.",
+      "endpoint_id": "ep_2fVZdC8Kx9TR4ZoCqHWt3NnLgRb",
+      "webhook_id": "msg_2KWPBgLlAfxdpx2AI54pPJ85f4W",
+      "webhook_timestamp": "1674087231",
+      "now": 1674087231,
+      "body_base64": "eyJ0eXBlIjoiY29udGFjdC5jcmVhdGVkIiwidGltZXN0YW1wIjoiMjAyMi0xMS0wM1QyMDoyNjoxMC4zNDQ1MjJaIiwiZGF0YSI6eyJpZCI6IjFmODFlYjUyLTUxOTgtNDU5OS04MDNlLTc3MTkwNjM0MzQ4NSJ9fQ==",
+      "webhook_signature": "v2a,kG9XaxZjAEpKB8KeQQb5G1Xp73YH5Rf5gxoWe7cg1kYMiyspdtZXe9w+dAwKeOurAwxfqmlOG/QR4m9s37DzAg==",
+      "public_keys": [
+        "whpk_uWKK13PfwqyOgrqT0OrWKcS2uVD7e89+oUKnkoPjx7w="
+      ],
+      "valid": true
+    },
+    {
+      "name": "json-body",
+      "description": "A typical JSON body.",
+      "endpoint_id": "ep_test_0001",
+      "webhook_id": "test_0001",
+      "webhook_timestamp": "1700000000",
+      "now": 1700000000,
+      "body_base64": "eyJldmVudCI6InRlc3QuZG93biIsImlkIjo0Mn0=",
+      "webhook_signature": "v2a,UWIjb1o/bGlO8lXFpp0hZrd/ooeD0z7ipR5tVrtK98ZNup/GH2YVb6J7U+NZZj2QJ88vOHvHXtLxH1nZaN0tDA==",
+      "public_keys": [
+        "whpk_A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg="
+      ],
+      "valid": true
+    },
+    {
+      "name": "form-encoded-body",
+      "description": "A form-encoded body, as sent by the legacy notification format. The raw bytes are signed, so keep the body as received.",
+      "endpoint_id": "ep_test_0001",
+      "webhook_id": "test_0001",
+      "webhook_timestamp": "1700000000",
+      "now": 1700000000,
+      "body_base64": "VG9rZW49YWJjMTIzJlN0YXR1cz1Eb3duJlVSTD1odHRwcyUzQSUyRiUyRmV4YW1wbGUuY29t",
+      "webhook_signature": "v2a,4eEqIvbN2XQpHKZMHSGC3U508j6mkbbd/KMWumApyKGcoNESsQquK4jrV0QxzQoakNGQ1wVGcr/rQ6TQGBxICw==",
+      "public_keys": [
+        "whpk_A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg="
+      ],
+      "valid": true
+    },
+    {
+      "name": "empty-body",
+      "description": "An empty body is valid. The signed content ends with a full stop.",
+      "endpoint_id": "ep_test_0001",
+      "webhook_id": "test_0001",
+      "webhook_timestamp": "1700000000",
+      "now": 1700000000,
+      "body_base64": "",
+      "webhook_signature": "v2a,3AA6/XzKK6rpFD3X4YscURo3fChBb5Wylley01r4D2xPJUlLqpSXi/DuzC+SDBzSpL3azZH5vPKZPIv451MvCw==",
+      "public_keys": [
+        "whpk_A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg="
+      ],
+      "valid": true
+    },
+    {
+      "name": "unicode-body",
+      "description": "A non-ASCII body. Sign and verify bytes, not characters.",
+      "endpoint_id": "ep_test_0001",
+      "webhook_id": "test_0001",
+      "webhook_timestamp": "1700000000",
+      "now": 1700000000,
+      "body_base64": "eyJuYW1lIjoiWsO8cmljaCDigJMg5p2x5LqsIOKAkyDwn5qAIn0=",
+      "webhook_signature": "v2a,Rx12mm5caj4Q1CsXkN7fAA2z7V9nT4D5KpyZjVY7v9JjLaVtEM3kOJhXQAYbg8GK6Co1AlDKKqgnydvWWkYzCA==",
+      "public_keys": [
+        "whpk_A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg="
+      ],
+      "valid": true
+    },
+    {
+      "name": "binary-body",
+      "description": "A body that is not valid UTF-8. Do not decode it as text.",
+      "endpoint_id": "ep_test_0001",
+      "webhook_id": "test_0001",
+      "webhook_timestamp": "1700000000",
+      "now": 1700000000,
+      "body_base64": "//4AAXsieCI6MX0NCg==",
+      "webhook_signature": "v2a,LrHL/LWVxdCLkd96rXMI/05Y3zxyqelkO6PgOVmIiOl1fNcboftnQU6rDQc3KA+yBsNQM/+XJxTQ79OjrjD5Cg==",
+      "public_keys": [
+        "whpk_A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg="
+      ],
+      "valid": true
+    },
+    {
+      "name": "whitespace-preserved",
+      "description": "A body with significant whitespace and a trailing newline. Do not parse and re-serialise it.",
+      "endpoint_id": "ep_test_0001",
+      "webhook_id": "test_0001",
+      "webhook_timestamp": "1700000000",
+      "now": 1700000000,
+      "body_base64": "eyAiYSIgOiAxICwKICAiYiIgOiBbIDEsMiBdIH0K",
+      "webhook_signature": "v2a,htFaBeQoRU93kI8DdQP7jeEU7KdWO8nlJMantw1J22lWISJUJi+JMQ5Od5XhLSx3SGyH26sRzjqZ2hu0sg0cAg==",
+      "public_keys": [
+        "whpk_A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg="
+      ],
+      "valid": true
+    },
+    {
+      "name": "second-key-matches",
+      "description": "The server trusts two keys and the signature was made by the second. Try every key.",
+      "endpoint_id": "ep_test_0001",
+      "webhook_id": "test_0001",
+      "webhook_timestamp": "1700000000",
+      "now": 1700000000,
+      "body_base64": "eyJrIjoyfQ==",
+      "webhook_signature": "v2a,rYjPHNtnQGRQFV/gCSe0axBUY8mxGLe10b9uwDG38lt/YDiC3VLuQiSLIIbsQtWh5qQ6gn3eHGi+8jJd+i1oBw==",
+      "public_keys": [
+        "whpk_A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+        "whpk_Kay64UG8yvCyLhqU000LxzYeUm0L/hLIl5S8kyKWbdc="
+      ],
+      "valid": true
+    },
+    {
+      "name": "rotation-two-signatures",
+      "description": "During key rotation the header carries two signatures. Only the second matches a trusted key.",
+      "endpoint_id": "ep_test_0001",
+      "webhook_id": "test_0001",
+      "webhook_timestamp": "1700000000",
+      "now": 1700000000,
+      "body_base64": "eyJyb3RhdGluZyI6dHJ1ZX0=",
+      "webhook_signature": "v2a,oPAZ2z/f9QpNZIkzt9tDY4LvCd1sQx/+3JfrMOqRxsbkN9WttZ6W+DvwRMg1pEU8xHST48OfrX+ZI5edDaipCQ== v2a,+z8vB5KvYvKzO2mJ9BIwsIAu68NRcFf/jq1Bx/ul89bEZeg9IOUYIDfUajtEvCf/7365yTAUnJPzoNo7ztlZDA==",
+      "public_keys": [
+        "whpk_Kay64UG8yvCyLhqU000LxzYeUm0L/hLIl5S8kyKWbdc="
+      ],
+      "valid": true
+    },
+    {
+      "name": "timestamp-at-tolerance-past",
+      "description": "Exactly 300 seconds old. Accepted: the limit is inclusive.",
+      "endpoint_id": "ep_test_0001",
+      "webhook_id": "test_0001",
+      "webhook_timestamp": "1699999700",
+      "now": 1700000000,
+      "body_base64": "eyJlZGdlIjoicGFzdCJ9",
+      "webhook_signature": "v2a,QgOhp092d7N6S8JcqoGEY46y29vg6cqqWxEcV7L5IeuYNZTUmjMVOzq3DT5QmOfmglwbtjvyzw0ourORr67yBA==",
+      "public_keys": [
+        "whpk_A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg="
+      ],
+      "valid": true
+    },
+    {
+      "name": "timestamp-at-tolerance-future",
+      "description": "Exactly 300 seconds in the future. Accepted: the limit is inclusive.",
+      "endpoint_id": "ep_test_0001",
+      "webhook_id": "test_0001",
+      "webhook_timestamp": "1700000300",
+      "now": 1700000000,
+      "body_base64": "eyJlZGdlIjoiZnV0dXJlIn0=",
+      "webhook_signature": "v2a,q2s8bjmRixhu6Rg/UGWYAzMvPWM5DZ387SsusJL+2jKfVwpcjBqb4Ctf24KFSv8YTCxrbUtUcS3fxg8uHcw7BA==",
+      "public_keys": [
+        "whpk_A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg="
+      ],
+      "valid": true
+    },
+    {
+      "name": "unknown-entries-ignored",
+      "description": "The header also holds a v1 entry and a malformed v2a entry. Skip them and accept the good one.",
+      "endpoint_id": "ep_test_0001",
+      "webhook_id": "test_0001",
+      "webhook_timestamp": "1700000000",
+      "now": 1700000000,
+      "body_base64": "eyJtaXhlZCI6ImhlYWRlciJ9",
+      "webhook_signature": "v1,AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= v2a,not-base64!! v2a,b3Y3zC7jq+7/gjTCV9mX3/Ow6eC/RAGgJktMnDGiK7O9YZcO0AVZDpukA7CprbWRaPKrJkZuHYuDldC5QQYrAw==",
+      "public_keys": [
+        "whpk_A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg="
+      ],
+      "valid": true
+    },
+    {
+      "name": "body-tampered",
+      "description": "One byte of the body differs from what was signed.",
+      "endpoint_id": "ep_test_0001",
+      "webhook_id": "test_0001",
+      "webhook_timestamp": "1700000000",
+      "now": 1700000000,
+      "body_base64": "eyJldmVudCI6InRlc3QuZG93biIsImlkIjo0WH0=",
+      "webhook_signature": "v2a,UWIjb1o/bGlO8lXFpp0hZrd/ooeD0z7ipR5tVrtK98ZNup/GH2YVb6J7U+NZZj2QJ88vOHvHXtLxH1nZaN0tDA==",
+      "public_keys": [
+        "whpk_A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg="
+      ],
+      "valid": false
+    },
+    {
+      "name": "body-reserialised",
+      "description": "The same JSON, reformatted. A signature covers bytes, so whitespace changes break it.",
+      "endpoint_id": "ep_test_0001",
+      "webhook_id": "test_0001",
+      "webhook_timestamp": "1700000000",
+      "now": 1700000000,
+      "body_base64": "eyAiZXZlbnQiOiAidGVzdC5kb3duIiwgImlkIjogNDIgfQ==",
+      "webhook_signature": "v2a,UWIjb1o/bGlO8lXFpp0hZrd/ooeD0z7ipR5tVrtK98ZNup/GH2YVb6J7U+NZZj2QJ88vOHvHXtLxH1nZaN0tDA==",
+      "public_keys": [
+        "whpk_A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg="
+      ],
+      "valid": false
+    },
+    {
+      "name": "wrong-endpoint-id",
+      "description": "The receiver's stored endpoint ID differs from the one that was signed. This is what stops a signature being replayed to another endpoint.",
+      "endpoint_id": "ep_test_9999",
+      "webhook_id": "test_0001",
+      "webhook_timestamp": "1700000000",
+      "now": 1700000000,
+      "body_base64": "eyJldmVudCI6InRlc3QuZG93biIsImlkIjo0Mn0=",
+      "webhook_signature": "v2a,UWIjb1o/bGlO8lXFpp0hZrd/ooeD0z7ipR5tVrtK98ZNup/GH2YVb6J7U+NZZj2QJ88vOHvHXtLxH1nZaN0tDA==",
+      "public_keys": [
+        "whpk_A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg="
+      ],
+      "valid": false
+    },
+    {
+      "name": "wrong-webhook-id",
+      "description": "The webhook-id header was changed after signing.",
+      "endpoint_id": "ep_test_0001",
+      "webhook_id": "test_9999",
+      "webhook_timestamp": "1700000000",
+      "now": 1700000000,
+      "body_base64": "eyJldmVudCI6InRlc3QuZG93biIsImlkIjo0Mn0=",
+      "webhook_signature": "v2a,UWIjb1o/bGlO8lXFpp0hZrd/ooeD0z7ipR5tVrtK98ZNup/GH2YVb6J7U+NZZj2QJ88vOHvHXtLxH1nZaN0tDA==",
+      "public_keys": [
+        "whpk_A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg="
+      ],
+      "valid": false
+    },
+    {
+      "name": "wrong-timestamp",
+      "description": "The webhook-timestamp header was changed after signing, but is still within tolerance.",
+      "endpoint_id": "ep_test_0001",
+      "webhook_id": "test_0001",
+      "webhook_timestamp": "1700000001",
+      "now": 1700000000,
+      "body_base64": "eyJldmVudCI6InRlc3QuZG93biIsImlkIjo0Mn0=",
+      "webhook_signature": "v2a,UWIjb1o/bGlO8lXFpp0hZrd/ooeD0z7ipR5tVrtK98ZNup/GH2YVb6J7U+NZZj2QJ88vOHvHXtLxH1nZaN0tDA==",
+      "public_keys": [
+        "whpk_A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg="
+      ],
+      "valid": false
+    },
+    {
+      "name": "untrusted-key",
+      "description": "A valid signature from a key that is not published.",
+      "endpoint_id": "ep_test_0001",
+      "webhook_id": "test_0001",
+      "webhook_timestamp": "1700000000",
+      "now": 1700000000,
+      "body_base64": "eyJldmVudCI6InRlc3QuZG93biIsImlkIjo0Mn0=",
+      "webhook_signature": "v2a,UWIjb1o/bGlO8lXFpp0hZrd/ooeD0z7ipR5tVrtK98ZNup/GH2YVb6J7U+NZZj2QJ88vOHvHXtLxH1nZaN0tDA==",
+      "public_keys": [
+        "whpk_JUO5L/EJVRFHatyDadtt3JM2ZaEZeN2hQE7hBmypVZ0="
+      ],
+      "valid": false
+    },
+    {
+      "name": "no-trusted-keys",
+      "description": "The verifier has no keys. Nothing can verify.",
+      "endpoint_id": "ep_test_0001",
+      "webhook_id": "test_0001",
+      "webhook_timestamp": "1700000000",
+      "now": 1700000000,
+      "body_base64": "eyJldmVudCI6InRlc3QuZG93biIsImlkIjo0Mn0=",
+      "webhook_signature": "v2a,UWIjb1o/bGlO8lXFpp0hZrd/ooeD0z7ipR5tVrtK98ZNup/GH2YVb6J7U+NZZj2QJ88vOHvHXtLxH1nZaN0tDA==",
+      "public_keys": [],
+      "valid": false
+    },
+    {
+      "name": "timestamp-too-old",
+      "description": "301 seconds old. One second past the limit.",
+      "endpoint_id": "ep_test_0001",
+      "webhook_id": "test_0001",
+      "webhook_timestamp": "1699999699",
+      "now": 1700000000,
+      "body_base64": "eyJyZXBsYXkiOnRydWV9",
+      "webhook_signature": "v2a,zgz6PsZUbR38ibU9RNpQkpBuvuCIOzdRBWWajpW//mWlcjzHHzpz1aAAUjP35x7MdVAyBzamZtnXaLPEH4LCBA==",
+      "public_keys": [
+        "whpk_A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg="
+      ],
+      "valid": false
+    },
+    {
+      "name": "timestamp-too-new",
+      "description": "301 seconds in the future. One second past the limit.",
+      "endpoint_id": "ep_test_0001",
+      "webhook_id": "test_0001",
+      "webhook_timestamp": "1700000301",
+      "now": 1700000000,
+      "body_base64": "eyJyZXBsYXkiOnRydWV9",
+      "webhook_signature": "v2a,dWf0mrU8QdIm6OVCTEc+urRoGVpsxulIIdl2idEHW6NbqIOfEaAvhLvDg1Lj6J+0m1Ityl5jqfG/rqVtzeAdCQ==",
+      "public_keys": [
+        "whpk_A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg="
+      ],
+      "valid": false
+    },
+    {
+      "name": "timestamp-very-old",
+      "description": "A day old. A replayed webhook.",
+      "endpoint_id": "ep_test_0001",
+      "webhook_id": "test_0001",
+      "webhook_timestamp": "1699913600",
+      "now": 1700000000,
+      "body_base64": "eyJyZXBsYXkiOnRydWV9",
+      "webhook_signature": "v2a,L+JHOIscivW8kDsMUXuvu2GEEiYUxhurDHs9d4Sn3QsWzp3z6JFoH9HkHRDBq3T6E/fymjUuliO2IxEXeEPMCA==",
+      "public_keys": [
+        "whpk_A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg="
+      ],
+      "valid": false
+    },
+    {
+      "name": "scheme-v1-only",
+      "description": "Only a v1 (HMAC) entry is present. A v2a verifier must not accept it.",
+      "endpoint_id": "ep_test_0001",
+      "webhook_id": "test_0001",
+      "webhook_timestamp": "1700000000",
+      "now": 1700000000,
+      "body_base64": "eyJldmVudCI6InRlc3QuZG93biIsImlkIjo0Mn0=",
+      "webhook_signature": "v1,AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "public_keys": [
+        "whpk_A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg="
+      ],
+      "valid": false
+    },
+    {
+      "name": "empty-header",
+      "description": "No signature at all.",
+      "endpoint_id": "ep_test_0001",
+      "webhook_id": "test_0001",
+      "webhook_timestamp": "1700000000",
+      "now": 1700000000,
+      "body_base64": "eyJldmVudCI6InRlc3QuZG93biIsImlkIjo0Mn0=",
+      "webhook_signature": "",
+      "public_keys": [
+        "whpk_A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg="
+      ],
+      "valid": false
+    },
+    {
+      "name": "signature-truncated",
+      "description": "The signature is cut short.",
+      "endpoint_id": "ep_test_0001",
+      "webhook_id": "test_0001",
+      "webhook_timestamp": "1700000000",
+      "now": 1700000000,
+      "body_base64": "eyJldmVudCI6InRlc3QuZG93biIsImlkIjo0Mn0=",
+      "webhook_signature": "v2a,UWIjb1o/bGlO8lXFpp0hZrd/ooeD0z7ipR5tVrtK98ZNup/GH2YVb6J7U+NZZj2QJ88vOHvHXtLxH1nZaN0t",
+      "public_keys": [
+        "whpk_A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg="
+      ],
+      "valid": false
+    },
+    {
+      "name": "signature-unpadded",
+      "description": "Valid bytes but base64 without padding. The scheme uses standard padded base64.",
+      "endpoint_id": "ep_test_0001",
+      "webhook_id": "test_0001",
+      "webhook_timestamp": "1700000000",
+      "now": 1700000000,
+      "body_base64": "eyJldmVudCI6InRlc3QuZG93biIsImlkIjo0Mn0=",
+      "webhook_signature": "v2a,UWIjb1o/bGlO8lXFpp0hZrd/ooeD0z7ipR5tVrtK98ZNup/GH2YVb6J7U+NZZj2QJ88vOHvHXtLxH1nZaN0tDA",
+      "public_keys": [
+        "whpk_A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg="
+      ],
+      "valid": false
+    },
+    {
+      "name": "wrong-separator",
+      "description": "A semicolon instead of a comma between scheme and signature.",
+      "endpoint_id": "ep_test_0001",
+      "webhook_id": "test_0001",
+      "webhook_timestamp": "1700000000",
+      "now": 1700000000,
+      "body_base64": "eyJldmVudCI6InRlc3QuZG93biIsImlkIjo0Mn0=",
+      "webhook_signature": "v2a;UWIjb1o/bGlO8lXFpp0hZrd/ooeD0z7ipR5tVrtK98ZNup/GH2YVb6J7U+NZZj2QJ88vOHvHXtLxH1nZaN0tDA==",
+      "public_keys": [
+        "whpk_A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg="
+      ],
+      "valid": false
+    },
+    {
+      "name": "signature-uppercase-scheme",
+      "description": "The scheme identifier is case sensitive.",
+      "endpoint_id": "ep_test_0001",
+      "webhook_id": "test_0001",
+      "webhook_timestamp": "1700000000",
+      "now": 1700000000,
+      "body_base64": "eyJldmVudCI6InRlc3QuZG93biIsImlkIjo0Mn0=",
+      "webhook_signature": "V2A,UWIjb1o/bGlO8lXFpp0hZrd/ooeD0z7ipR5tVrtK98ZNup/GH2YVb6J7U+NZZj2QJ88vOHvHXtLxH1nZaN0tDA==",
+      "public_keys": [
+        "whpk_A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg="
+      ],
+      "valid": false
+    },
+    {
+      "name": "signed-content-not-hashed",
+      "description": "Signed the content directly instead of its SHA-256 digest. A common mistake. The scheme signs the digest.",
+      "endpoint_id": "ep_test_0001",
+      "webhook_id": "test_0001",
+      "webhook_timestamp": "1700000000",
+      "now": 1700000000,
+      "body_base64": "eyJtaXN0YWtlIjoibm8taGFzaCJ9",
+      "webhook_signature": "v2a,8l8Bd9+iLuAUjpFut832dItaYPAtuwQf5UNy0HKEkiLsRn3mUD6Xqwc85/xgtfzi4UUr09MBxPspH4VD7fjMDg==",
+      "public_keys": [
+        "whpk_A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg="
+      ],
+      "valid": false
+    },
+    {
+      "name": "digest-signed-as-hex",
+      "description": "Signed the hex text of the digest instead of the 32 raw bytes. The scheme signs the raw bytes.",
+      "endpoint_id": "ep_test_0001",
+      "webhook_id": "test_0001",
+      "webhook_timestamp": "1700000000",
+      "now": 1700000000,
+      "body_base64": "eyJtaXN0YWtlIjoiaGV4LWRpZ2VzdCJ9",
+      "webhook_signature": "v2a,QjkLLKRZldymGeL50zSx0iqdeB1+iX+d83eLs+36Y21osSN+4KK1TP62eXqZ3QEBMijoW8ZEydeHya+3rUkCBw==",
+      "public_keys": [
+        "whpk_A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg="
+      ],
+      "valid": false
+    },
+    {
+      "name": "components-in-wrong-order",
+      "description": "Endpoint ID and webhook ID swapped when signing. The order is endpoint, id, timestamp, body.",
+      "endpoint_id": "ep_test_0001",
+      "webhook_id": "test_0001",
+      "webhook_timestamp": "1700000000",
+      "now": 1700000000,
+      "body_base64": "eyJtaXN0YWtlIjoib3JkZXIifQ==",
+      "webhook_signature": "v2a,cFPKdkwZajWkNEQKxOiFy5mdpo5IfL6w29YHh6w63yyLLPGe3pfB6XCZFkhOtonmnCDSDOsQTPx/CyOEj9SGAg==",
+      "public_keys": [
+        "whpk_A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg="
+      ],
+      "valid": false
+    }
+  ]
+}
